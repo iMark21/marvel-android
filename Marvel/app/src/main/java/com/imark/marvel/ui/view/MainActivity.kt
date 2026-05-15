@@ -5,6 +5,8 @@ import android.os.Bundle
 import androidx.activity.viewModels
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.imark.marvel.core.Constants
 import com.imark.marvel.data.model.Character
 import com.imark.marvel.databinding.ActivityMainBinding
 import com.imark.marvel.ui.view.adapter.CharacterAdapter
@@ -42,7 +44,21 @@ class MainActivity : AppCompatActivity() {
 
     private fun initRecyclerView() {
         adapter = CharacterAdapter(characterList)
-        binding.rvCharacters.layoutManager = LinearLayoutManager(this)
+        val layoutManager = LinearLayoutManager(this)
+        binding.rvCharacters.layoutManager = layoutManager
         binding.rvCharacters.adapter = adapter
+
+        // FR-6: request the next page when the last visible item is within
+        // PAGE_LIMIT / 4 positions of the end of the adapter.
+        binding.rvCharacters.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                if (dy <= 0) return
+                val threshold = Constants.PAGE_LIMIT / 4
+                val lastVisible = layoutManager.findLastVisibleItemPosition()
+                if (lastVisible >= adapter.itemCount - threshold) {
+                    viewModel.loadNextPage()
+                }
+            }
+        })
     }
 }

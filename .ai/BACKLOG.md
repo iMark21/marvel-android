@@ -16,7 +16,7 @@ Migrated from the README "TO-DO List" on sdd-harness adoption.
 | ID | Title | Status | Spec | Phase |
 |---|---|---|---|---|
 | MAR-001 | Heroes list from `/v1/public/characters` | done | (pre-SDD; `develop@2e328f6`) | F0 |
-| MAR-002 | Pager — infinite scroll pagination for the heroes list | in-progress | `specs/MAR-002-pager.md` | F1 |
+| MAR-002 | Pager — infinite scroll pagination for the heroes list | done | `specs/MAR-002-pager.md` | F1 |
 | MAR-003 | Hero detail screen | todo | TBD | F2 |
 | MAR-004 | Room database cache for the heroes list | todo | TBD | F3 |
 | MAR-005 | Unit tests (use case + repository + view-model) | todo | TBD | F3 |

@@ -4,8 +4,8 @@
 
 ## Current state
 
-**Phase:** F1 — Pager (MAR-002)
-**Branch:** `chore/adopt-sdd-harness` (scaffold) → `feat/characters-pager` (feature)
+**Phase:** F2 — Hero detail (MAR-003) — F1 closed
+**Branch:** `develop`
 **Last update:** 2026-05-16
 
 ## Done
@@ -15,10 +15,15 @@
 - [x] README "TO-DO List" migrated into `BACKLOG.md` as MAR-001..MAR-006
 - [x] MAR-001 (heroes list) recognized as pre-SDD done (`develop@2e328f6 "First use case implemented without pager"`)
 
+## Done (F1 — Pager)
+
+- [x] MAR-002 spec + acceptance written, code threaded offset/limit through ui→domain→data, accumulation + single-flight + end guard, scroll listener.
+- [x] SDD gate verified on this repo: code-only commit blocked, spec+code passed.
+- [x] Acceptance: 6/6 scenarios verified statically; layering clean (no Retrofit ref from ui/ or domain/). Build/run is manual-on-device (no toolchain here).
+
 ## Immediate next
 
-- MAR-002 Pager: spec at `specs/MAR-002-pager.md`, acceptance at `specs/acceptance/MAR-002-pager.feature`.
-- Implement against existing layering: add `offset`/`limit` to `MarvelApiClient` → `MarvelService` → `MarvelRepository` → `GetCharactersUseCase` → `CharactersListViewModel` (accumulate pages) → `MainActivity` (scroll listener).
+- MAR-003 Hero detail screen (F2): tapping a `Character` opens a detail view with name, description, thumbnail. New `feat/hero-detail` branch, spec first.
 
 ## Decisions taken
 

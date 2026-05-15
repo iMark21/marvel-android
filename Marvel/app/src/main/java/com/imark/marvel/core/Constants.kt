@@ -8,6 +8,7 @@ object Constants {
     const val API_KEY = ""
     private const val PRIVATE_KEY = ""
     const val BASE_URL = "https://gateway.marvel.com/"
+    const val PAGE_LIMIT = 20
     val ts = Timestamp(System.currentTimeMillis()).time.toString()
 
     fun hash(): String {

@@ -9,7 +9,11 @@
 # Glob patterns are matched against staged file paths (relative to repo root).
 # Use shell case-pattern syntax (e.g. apps/*, src/*, lib/*, packages/*).
 
+# marvel-android keeps its Gradle module under Marvel/, so the default
+# top-level globs (app/*, src/*) never match Marvel/app/src/... — tuned on
+# MAR-002 when the first feature exercised the hook (see .ai/CONTEXT.md).
 SH_CODE_GLOBS=(
+  "Marvel/app/*"
   "src/*"
   "lib/*"
   "app/*"
